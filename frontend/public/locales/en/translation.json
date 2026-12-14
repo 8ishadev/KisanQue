@@ -1,0 +1,91 @@
+{
+  "app": {
+    "name": "KisanQue",
+    "tagline": "Smart Farmer Procurement Scheduling & Live Queue Portal",
+    "footer": "Department of Agriculture Procurement Portal • English / हिन्दी / मराठी"
+  },
+  "nav": {
+    "login": "Sign In",
+    "register": "Farmer Registration",
+    "dashboard": "Dashboard",
+    "logout": "Sign Out",
+    "language": "Language"
+  },
+  "roles": {
+    "farmer": "Farmer",
+    "admin": "Centre Admin",
+    "officer": "Govt Officer"
+  },
+  "auth": {
+    "loginTitle": "Welcome back to KisanQue",
+    "loginSubtitle": "Sign in as a Farmer, Procurement Centre Admin, or Government Officer.",
+    "registerTitle": "Farmer Account Registration",
+    "registerSubtitle": "Create your account to book crop procurement slots and track your live queue.",
+    "email": "Email Address",
+    "emailPlaceholder": "e.g. farmer@kisanque.in",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password (min. 6 characters)",
+    "name": "Full Name",
+    "namePlaceholder": "e.g. Ramesh Patil",
+    "phone": "Mobile Number",
+    "phonePlaceholder": "e.g. 9876543210",
+    "village": "Village",
+    "villagePlaceholder": "e.g. Lasalgaon",
+    "district": "District",
+    "districtPlaceholder": "e.g. Nashik",
+    "state": "State",
+    "statePlaceholder": "e.g. Maharashtra",
+    "preferredLanguage": "Preferred Language",
+    "signInButton": "Sign In",
+    "signingIn": "Signing in...",
+    "registerButton": "Create Farmer Account",
+    "registering": "Creating account...",
+    "noAccount": "New farmer?",
+    "registerLink": "Register here",
+    "haveAccount": "Already registered?",
+    "loginLink": "Sign in here",
+    "roleNote": "Centre Admin and Government Officer accounts are provisioned by the department."
+  },
+  "dashboard": {
+    "welcome": "Welcome, {{name}}",
+    "signedInAs": "Signed in as",
+    "accountDetails": "Account Details",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "language": "Preferred Language",
+    "notProvided": "Not provided",
+    "farmer": {
+      "title": "Farmer Procurement Portal",
+      "subtitle": "Book procurement slots, receive your digital QR token, and monitor live queue updates.",
+      "card1Title": "Slot Booking & QR Tokens",
+      "card1Desc": "Browse nearby procurement centres and reserve capacity-checked slots (Module 2 & 3).",
+      "card2Title": "Live Queue & Procurement Status",
+      "card2Desc": "Track real-time queue position, weighing stage, and payment status (Module 4 & 5)."
+    },
+    "admin": {
+      "title": "Procurement Centre Admin Desk",
+      "subtitle": "Manage centres, create capacity slots, verify farmer QR tokens, and advance queue stages.",
+      "card1Title": "Centres & Slot Capacity",
+      "card1Desc": "Configure procurement centres, crop lists, and daily slot capacity limits (Module 2).",
+      "card2Title": "Arrival Verification & Live Queue",
+      "card2Desc": "Verify farmer QR tokens on arrival and update procurement & payment stages (Module 3–5)."
+    },
+    "officer": {
+      "title": "Government Officer Monitoring Portal",
+      "subtitle": "Oversee procurement centres across districts and review performance reports.",
+      "card1Title": "Multi-Centre Monitoring",
+      "card1Desc": "View real-time booking volumes, active queues, and completed procurements (Module 6).",
+      "card2Title": "Centre Performance Reports",
+      "card2Desc": "Track procurement throughput and payment completion metrics across centres (Module 6)."
+    }
+  },
+  "common": {
+    "loading": "Loading KisanQue...",
+    "unauthorizedTitle": "Access Restricted",
+    "unauthorizedDesc": "Your account role does not have permission to open this page.",
+    "goToDashboard": "Go to My Dashboard",
+    "notFoundTitle": "Page Not Found",
+    "notFoundDesc": "The requested page could not be found."
+  }
+}
