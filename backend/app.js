@@ -9,6 +9,7 @@ const profileRoutes = require('./routes/profileRoutes');
 const centreRoutes = require('./routes/centreRoutes');
 const slotRoutes = require('./routes/slotRoutes');
 const bookingRoutes = require('./routes/bookingRoutes');
+const queueRoutes = require('./routes/queueRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorMiddleware');
 
 const createApp = () => {
@@ -33,6 +34,7 @@ const createApp = () => {
   app.use('/api/centres', centreRoutes);
   app.use('/api/slots', slotRoutes);
   app.use('/api/bookings', bookingRoutes);
+  app.use('/api/queue', queueRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

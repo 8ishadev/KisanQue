@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BarChart3, MapPin, MonitorCheck, Sprout } from 'lucide-react';
+import { Activity, BarChart3, MapPin, MonitorCheck, Sprout } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { RoleDashboardShell } from '../../components/common/RoleDashboardShell';
 import { fetchCentres } from '../../services/centreService';
@@ -68,6 +68,13 @@ export function OfficerDashboard() {
     <RoleDashboardShell
       roleKey="officer"
       cards={[
+        {
+          icon: Activity,
+          titleKey: 'dashboard.officer.card3Title',
+          descKey: 'dashboard.officer.card3Desc',
+          actionKey: 'dashboard.officer.card3Action',
+          to: '/officer/queue',
+        },
         {
           icon: MonitorCheck,
           titleKey: 'dashboard.officer.card1Title',

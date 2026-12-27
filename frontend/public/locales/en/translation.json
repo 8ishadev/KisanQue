@@ -11,6 +11,7 @@
     "dashboard": "Dashboard",
     "centres": "Centres & Slots",
     "myBookings": "My QR Tokens",
+    "liveQueue": "Live Queue",
     "profile": "My Profile",
     "manageCentres": "Centres & Slots",
     "verifyBookings": "Verify QR & Arrivals",
@@ -69,7 +70,7 @@
     "notProvided": "Not provided",
     "farmer": {
       "title": "Farmer Procurement Portal",
-      "subtitle": "Book capacity-checked procurement slots, download your digital QR token, and keep your profile updated.",
+      "subtitle": "Book capacity-checked procurement slots, download your digital QR token, and track live queue updates.",
       "card1Title": "Browse Centres & Book Slots",
       "card1Desc": "Search nearby procurement centres by crop or district and book open time slots.",
       "card1Action": "Book a Slot",
@@ -78,25 +79,34 @@
       "card2Action": "Edit My Profile",
       "card3Title": "My Bookings & QR Tokens",
       "card3Desc": "View your digital mandi pass, download QR codes, and check arrival verification status.",
-      "card3Action": "View My Tokens"
+      "card3Action": "View My Tokens",
+      "card4Title": "Live Centre Queue",
+      "card4Desc": "Monitor real-time queue positions and receive instant Socket.IO turn notifications.",
+      "card4Action": "Open Live Queue"
     },
     "admin": {
       "title": "Procurement Centre Admin Desk",
-      "subtitle": "Manage centres & slot capacities, verify farmer QR tokens on arrival, and check in bookings.",
+      "subtitle": "Manage centres & slot capacities, verify farmer QR tokens on arrival, and control the live queue.",
       "card1Title": "Centres & Slot Capacity",
       "card1Desc": "Add or edit procurement centres, supported crops, and open/close slot capacity windows.",
       "card1Action": "Manage Centres & Slots",
       "card2Title": "Arrival QR Verification Desk",
       "card2Desc": "Scan or enter farmer QR tokens on arrival to check them in and assign queue numbers.",
-      "card2Action": "Verify Arrivals"
+      "card2Action": "Verify Arrivals",
+      "card3Title": "Live Queue Control Desk",
+      "card3Desc": "Call checked-in farmers to the bay, reorder positions, and notify them in real time.",
+      "card3Action": "Manage Live Queue"
     },
     "officer": {
       "title": "Government Officer Monitoring Portal",
-      "subtitle": "Oversee procurement centres across districts and inspect real-time slot capacity.",
+      "subtitle": "Oversee procurement centres across districts and monitor live queue activity.",
       "card1Title": "Active Procurement Centres",
       "card1Desc": "Monitor registered centres, supported crops, and open slot capacities below.",
       "card2Title": "Centre Performance Reports",
-      "card2Desc": "Multi-centre booking volume and payment throughput analytics arrive in Module 6."
+      "card2Desc": "Multi-centre booking volume and payment throughput analytics arrive in Module 6.",
+      "card3Title": "Live Queue Monitor",
+      "card3Desc": "Observe real-time queue flow and currently serving tokens at any procurement centre.",
+      "card3Action": "View Live Queues"
     }
   },
   "profile": {
@@ -166,6 +176,30 @@
       "completed": "Completed",
       "cancelled": "Cancelled"
     }
+  },
+  "queue": {
+    "socketLive": "Real-Time Socket.IO Connected",
+    "socketOffline": "Connecting to Live Updates...",
+    "notifications": "Live Notifications",
+    "noNotifications": "No real-time notifications yet.",
+    "farmerTitle": "Live Centre Queue & Position Tracker",
+    "farmerSubtitle": "Watch queue movement in real time and receive instant alerts when your token is called.",
+    "adminTitle": "Admin Live Queue Control Desk",
+    "adminSubtitle": "Advance verified farmers through the queue and notify them instantly via Socket.IO.",
+    "yourPosition": "Your Queue Position",
+    "farmersAhead": "{{count}} farmer(s) ahead of you",
+    "proceedNow": "You are called! Proceed to the weighing bay.",
+    "nowServing": "Now Serving / Called to Weighing Bay",
+    "boardTitle": "Live Queue Order",
+    "activeCount": "{{count}} active in queue",
+    "empty": "No farmers are currently checked into the queue for this selection.",
+    "youBadge": "YOU",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "btnInQueue": "In Queue",
+    "btnCall": "Call Farmer",
+    "btnComplete": "Complete",
+    "updatedSuccess": "Updated {{token}} to {{status}}."
   },
   "adminCentres": {
     "title": "Centre & Slot Management",
