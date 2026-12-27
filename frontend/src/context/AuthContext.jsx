@@ -32,6 +32,16 @@ export function AuthProvider({ children }) {
     [i18n]
   );
 
+  const updateSessionUser = useCallback(
+    (nextUser) => {
+      setUser(nextUser);
+      if (nextUser?.preferredLanguage) {
+        i18n.changeLanguage(nextUser.preferredLanguage);
+      }
+    },
+    [i18n]
+  );
+
   const logout = useCallback(() => {
     localStorage.removeItem(TOKEN_STORAGE_KEY);
     setToken(null);
@@ -97,8 +107,9 @@ export function AuthProvider({ children }) {
       login,
       register,
       logout,
+      updateSessionUser,
     }),
-    [user, token, loading, login, register, logout]
+    [user, token, loading, login, register, logout, updateSessionUser]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
