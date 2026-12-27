@@ -8,6 +8,7 @@ const {
   generateQrDataUrl,
   parseVerificationInput,
 } = require('./qrTokenService');
+const { emitQueueUpdated, emitFarmerNotification } = require('../sockets/socketServer');
 
 const POPULATE_BOOKING = [
   { path: 'farmer', select: 'name email phone village district state preferredLanguage' },
@@ -203,7 +204,31 @@ const verifyBookingArrival = async ({ tokenNumber, qrData, payload, centreId }) 
   booking.queuePosition = (latestInQueue?.queuePosition || 0) + 1;
 
   await booking.save();
-  return booking.populate(POPULATE_BOOKING);
+  const populated = await booking.populate(POPULATE_BOOKING);
+
+  const verifiedCentreId = populated.centre?._id || populated.centre;
+  const verifiedFarmerId = populated.farmer?._id || populated.farmer;
+  emitQueueUpdated(verifiedCentreId, {
+    centreId: String(verifiedCentreId),
+    booking: populated,
+    action: 'checked_in',
+    updatedAt: new Date().toISOString(),
+  });
+  emitFarmerNotification(verifiedFarmerId, {
+    id: `${populated._id}-checkin-${Date.now()}`,
+    type: 'queue',
+    bookingId: String(populated._id),
+    tokenNumber: populated.tokenNumber,
+    queueStatus: populated.queueStatus,
+    queuePosition: populated.queuePosition,
+    centreId: String(verifiedCentreId),
+    centreName: populated.centre?.name || 'Procurement Centre',
+    title: `Checked In (${populated.tokenNumber})`,
+    message: `Arrival verified at ${populated.centre?.name || 'centre'}. Assigned Queue #${populated.queuePosition}.`,
+    createdAt: new Date().toISOString(),
+  });
+
+  return populated;
 };
 
 module.exports = {
