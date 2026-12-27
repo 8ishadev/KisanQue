@@ -50,7 +50,11 @@ export function RoleDashboardShell({ roleKey, cards, extraContent = null }) {
         </div>
       </section>
 
-      <section className="grid gap-5 md:grid-cols-2">
+      <section
+        className={`grid gap-5 ${
+          cards.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'
+        }`}
+      >
         {cards.map((card) => {
           const Icon = card.icon;
           return (

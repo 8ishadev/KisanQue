@@ -18,6 +18,7 @@ export function AdminDashboard() {
           titleKey: 'dashboard.admin.card2Title',
           descKey: 'dashboard.admin.card2Desc',
           actionKey: 'dashboard.admin.card2Action',
+          to: '/admin/bookings',
         },
       ]}
     />
