@@ -10,8 +10,10 @@ import { UnauthorizedPage } from './pages/auth/UnauthorizedPage';
 import { FarmerDashboard } from './pages/farmer/FarmerDashboard';
 import { FarmerProfilePage } from './pages/farmer/FarmerProfilePage';
 import { CentresAndSlotsPage } from './pages/farmer/CentresAndSlotsPage';
+import { MyBookingsPage } from './pages/farmer/MyBookingsPage';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { ManageCentresSlotsPage } from './pages/admin/ManageCentresSlotsPage';
+import { VerifyBookingsPage } from './pages/admin/VerifyBookingsPage';
 import { OfficerDashboard } from './pages/officer/OfficerDashboard';
 
 function RootRedirect() {
@@ -60,6 +62,14 @@ export default function App() {
               }
             />
             <Route
+              path="/farmer/bookings"
+              element={
+                <ProtectedRoute allowedRoles={['farmer']}>
+                  <MyBookingsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/farmer/profile"
               element={
                 <ProtectedRoute allowedRoles={['farmer']}>
@@ -80,6 +90,14 @@ export default function App() {
               element={
                 <ProtectedRoute allowedRoles={['admin']}>
                   <ManageCentresSlotsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/bookings"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <VerifyBookingsPage />
                 </ProtectedRoute>
               }
             />

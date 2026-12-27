@@ -1,4 +1,12 @@
-import { Building2, LayoutDashboard, LogOut, Sprout, UserCircle2 } from 'lucide-react';
+import {
+  Building2,
+  LayoutDashboard,
+  LogOut,
+  ScanLine,
+  Sprout,
+  Ticket,
+  UserCircle2,
+} from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../hooks/useAuth';
@@ -16,7 +24,7 @@ export function Navbar() {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+    `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium whitespace-nowrap transition ${
       isActive
         ? 'bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200'
         : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900'
@@ -37,7 +45,7 @@ export function Navbar() {
             <span className="block text-base font-bold leading-tight tracking-tight text-stone-900">
               {t('app.name')}
             </span>
-            <span className="hidden text-xs text-stone-500 md:block">{t('app.tagline')}</span>
+            <span className="hidden text-xs text-stone-500 lg:block">{t('app.tagline')}</span>
           </div>
         </Link>
 
@@ -54,6 +62,10 @@ export function Navbar() {
                   <Building2 className="h-4 w-4" />
                   <span>{t('nav.centres')}</span>
                 </NavLink>
+                <NavLink to="/farmer/bookings" className={navLinkClass}>
+                  <Ticket className="h-4 w-4" />
+                  <span>{t('nav.myBookings')}</span>
+                </NavLink>
                 <NavLink to="/farmer/profile" className={navLinkClass}>
                   <UserCircle2 className="h-4 w-4" />
                   <span>{t('nav.profile')}</span>
@@ -62,10 +74,16 @@ export function Navbar() {
             )}
 
             {user.role === 'admin' && (
-              <NavLink to="/admin/centres" className={navLinkClass}>
-                <Building2 className="h-4 w-4" />
-                <span>{t('nav.manageCentres')}</span>
-              </NavLink>
+              <>
+                <NavLink to="/admin/centres" className={navLinkClass}>
+                  <Building2 className="h-4 w-4" />
+                  <span>{t('nav.manageCentres')}</span>
+                </NavLink>
+                <NavLink to="/admin/bookings" className={navLinkClass}>
+                  <ScanLine className="h-4 w-4" />
+                  <span>{t('nav.verifyBookings')}</span>
+                </NavLink>
+              </>
             )}
           </nav>
         )}

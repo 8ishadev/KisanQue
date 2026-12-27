@@ -1,4 +1,4 @@
-import { Building2, UserCircle2 } from 'lucide-react';
+import { Building2, Ticket, UserCircle2 } from 'lucide-react';
 import { RoleDashboardShell } from '../../components/common/RoleDashboardShell';
 
 export function FarmerDashboard() {
@@ -12,6 +12,13 @@ export function FarmerDashboard() {
           descKey: 'dashboard.farmer.card1Desc',
           actionKey: 'dashboard.farmer.card1Action',
           to: '/farmer/centres',
+        },
+        {
+          icon: Ticket,
+          titleKey: 'dashboard.farmer.card3Title',
+          descKey: 'dashboard.farmer.card3Desc',
+          actionKey: 'dashboard.farmer.card3Action',
+          to: '/farmer/bookings',
         },
         {
           icon: UserCircle2,
