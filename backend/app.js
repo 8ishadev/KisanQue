@@ -5,6 +5,9 @@ const morgan = require('morgan');
 const { env } = require('./config/env');
 const healthRoutes = require('./routes/healthRoutes');
 const authRoutes = require('./routes/authRoutes');
+const profileRoutes = require('./routes/profileRoutes');
+const centreRoutes = require('./routes/centreRoutes');
+const slotRoutes = require('./routes/slotRoutes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorMiddleware');
 
 const createApp = () => {
@@ -25,6 +28,9 @@ const createApp = () => {
 
   app.use('/api/health', healthRoutes);
   app.use('/api/auth', authRoutes);
+  app.use('/api/profile', profileRoutes);
+  app.use('/api/centres', centreRoutes);
+  app.use('/api/slots', slotRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

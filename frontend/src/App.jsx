@@ -8,7 +8,10 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { UnauthorizedPage } from './pages/auth/UnauthorizedPage';
 import { FarmerDashboard } from './pages/farmer/FarmerDashboard';
+import { FarmerProfilePage } from './pages/farmer/FarmerProfilePage';
+import { CentresAndSlotsPage } from './pages/farmer/CentresAndSlotsPage';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { ManageCentresSlotsPage } from './pages/admin/ManageCentresSlotsPage';
 import { OfficerDashboard } from './pages/officer/OfficerDashboard';
 
 function RootRedirect() {
@@ -49,10 +52,34 @@ export default function App() {
               }
             />
             <Route
+              path="/farmer/centres"
+              element={
+                <ProtectedRoute allowedRoles={['farmer']}>
+                  <CentresAndSlotsPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/farmer/profile"
+              element={
+                <ProtectedRoute allowedRoles={['farmer']}>
+                  <FarmerProfilePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
               path="/admin"
               element={
                 <ProtectedRoute allowedRoles={['admin']}>
                   <AdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/centres"
+              element={
+                <ProtectedRoute allowedRoles={['admin']}>
+                  <ManageCentresSlotsPage />
                 </ProtectedRoute>
               }
             />
